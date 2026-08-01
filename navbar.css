@@ -1,0 +1,51 @@
+.navbar-section{
+    width: 100%;
+    --nav-height: 100px;
+    height: var(--nav-height);
+    box-sizing: border-box;
+}
+
+nav{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    vertical-align: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: #333;
+    height: var(--nav-height);
+}
+
+nav img{
+    height: 80%;
+    width: auto;
+}
+
+nav > * {
+    padding: 5px 15px;
+}
+
+nav ul {
+    display: flex;
+    width: auto;
+    justify-content: space-evenly;
+    vertical-align: center;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    column-gap: 5vw;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: red;
+    transform: scale(2);
+}
