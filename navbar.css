@@ -3,23 +3,23 @@
 }
 
 @media screen and (max-width: 600px){
-    #navbar-section{
+    .navbar-section{
         color-scheme: light;
     }
-    #navbar-section svg{
+    .navbar-section svg{
         color: var(--link-light);
     }
 }
 
 
 @media (max-width: 360px){
-    #navbar-section li a:hover{
+    .navbar-section li a:hover{
         font-size: 1.2em;
     }
 }
 
 
-#navbar-section{
+.navbar-section{
     width: 100%;
     --nav-height: 70px;
     height: var(--nav-height);
@@ -31,7 +31,7 @@
     --navBG-dark: #703;
 }
 
-#navbar-section *{
+.navbar-section *{
     transition: all 0.2s ease-in-out;
 }
 
@@ -46,11 +46,11 @@ nav{
     background-color: light-dark(var(--navBG-light),var(--navBG-dark));
 }
 
-#nav-top{
+.nav-top{
     display:flex;
 }
 
-#nav-gear{
+.nav-gear{
     position: relative;
     top: 3px;
     right: 10px;
@@ -91,13 +91,13 @@ nav ul li{
     padding: 0 5px 0 5px;
 }
 
-#navbar-section a{
+.navbar-section a{
     text-decoration: none;
     color: light-dark(var(--link-light),var(--link-dark));
     text-shadow: 1px 6px 15px rgba(0, 0, 0, 0.7);
 }
 
-#navbar-section li a {
+.navbar-section li a {
     display: block;
     font-size: 1.2rem;
     text-shadow: 3px 3px 4px rgba(20, 20, 20, .9);
@@ -109,7 +109,7 @@ nav ul li:not(:first-child){
 }
 */
 
-#navbar-section a:hover {
+.navbar-section a:hover {
     color: red;
     /* transform: scale(2); */
     font-size: 1.4em;
