@@ -3,7 +3,13 @@ TJS website notes
 use php for anything reuseable to reduce file sizes
 
 
-Navbar:    settings wheel // links // logo
+Navbar:    logo // links // settings wheel
 LOGO is TJS in SVG format
 on small screens, collapse links into a single "Pages" link that drops-down to reveal all the links.
 on larger screens, just show all the links
+
+links:
+Blog // About // Portfolio // Contact
+
+
+Logo floats (fixed position)
