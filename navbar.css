@@ -10,7 +10,7 @@
         color: var(--link-light);
     }
 }
-
+/* for variables, light/dark indicates the theme, not the color itself */
 .navbar-section{
     width: 100%;
     --nav-height: 80px;
@@ -23,6 +23,8 @@
     --navBG-dark: #703;
     --navGradient-light: linear-gradient(to bottom right, #afe569 0%, #207cca 78%, #3b5b83 100%);
     --navGradient-dark: linear-gradient(to bottom right, #516932 0%, #054102 25%, #07092e 78%, #000 100%);
+    --hover-light: rgb(109, 21, 36);
+    --hover-dark: rgb(226, 86, 133);
 }
 
 .navbar-section *{
@@ -38,29 +40,30 @@ nav{
     box-shadow: 5px 5px 20px black;
 }
 
-.nav-top{
+nav h1{
     margin: 3px 10px auto 10px;
-    display:flex;
-    justify-content: space-between;
-}
-
-.nav-top h1{
     text-shadow: 5px 5px 15px rgba(0, 0, 0, 1);
 }
 
-nav svg{
+.nav-gear{
+    position: absolute;
+    z-index: 5;
     top: 7px;
+    right: 20px;
     height: 40px;
     width: 40px;
     min-width: 30px;
     color: light-dark(var(--link-light,--link-dark));
     filter: drop-shadow(0px 0px 10px rgb(0 0 0 / 0.8));
+    animation-play-state: paused;
 }
 
-svg:hover{
+.nav-gear:hover{
     cursor: pointer;
-    transform: scale(1.4) translate(-8px, 8px);
-    color:red;
+    transform: scale(1.4);
+    color: light-dark(var(--hover-light), var(--hover-dark));
+    animation: gearSpin 1s ease-in-out 0.1s;
+    animation-play-state: running;
 }
 
 nav > * {
@@ -107,22 +110,33 @@ nav ul li:not(:first-child){
 */
 
 .navbar-section a:hover {
-    color: red;
+    color: light-dark(var(--hover-light), var(--hover-dark));
     /* transform: scale(2); */
     font-size: 1.4em;
+}
+
+@media screen and (max-width: 430px){
+    .nav-gear:hover{
+            transform: none;
+        }
 }
 
 @media screen and (max-width: 360px){
     .navbar-section li a:hover{
         font-size: 0.8em;
     }
-    nav ul li:last-of-type{
+
+    .navbar-section .nav-title a:hover{
+        font-size: 1em;
+    }
+
+    .navbar-section nav ul li:last-of-type{
         margin-right: auto;
     }
 }
 
 @media screen and (max-width: 230px){
-    nav svg{
+    .nav-gear{
         position: fixed;
         top: 4px;
         right: 4px;
@@ -130,18 +144,66 @@ nav ul li:not(:first-child){
 }
 
 @media screen and (min-width: 1000px) {
-    nav svg{
-        position: relative;
+    .nav-gear{
+        position: fixed;
         top: 7px;
         right: 20px;
     }
 }
 
-/*
-@media (prefers-color-scheme: dark) {
-    nav {
-        background-color: #222;
+.nav-settings{
+    position: fixed;
+    top: 40px;
+    right: 10px;
+    width: 500px;
+    height: 500px;
+    max-height: 0px;
+    background-color: light-dark(rgba(255,255,255,0.1),rgba(0,0,0,0.1));
+    border-radius: 20px;
+    overflow:hidden;
+    transition: max-height 0.5s;
+}
+
+.nav-settings div{
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.nav-settings.active-settings{
+    max-height: 500px;
+}
+
+#nav-gear.active-settings{
+    transform: scale(1.4) translate(-8px, 8px);
+    color: light-dark(var(--hover-light), var(--hover-dark));
+    animation: gearSpin 8s linear infinite;
+}
+
+#backout-box{
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    width: 100vw;
+    height: 100vw;  
+    background-color: rgba(0,0,0,0);
+    display: none;
+}
+
+#backout-box.active-settings{
+    display: block;
+}
+
+@keyframes gearSpin{
+    0%{
+        transform: rotate(0deg) scale(1.4);
+
+    }
+    100%{
+        transform: rotate(360deg) scale(1.4);
     }
 }
-*/
-
