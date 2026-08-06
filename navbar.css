@@ -32,6 +32,7 @@ nav{
 }
 
 nav h1{
+    display: inline-block;
     margin: 3px 10px auto 10px;
     text-shadow: 5px 5px 15px rgba(0, 0, 0, 1);
 }
@@ -65,10 +66,6 @@ nav h1{
     color: light-dark(var(--hover-light), var(--hover-dark));
     animation: gearWiggle 1.2s ease-in-out infinite;
     animation-play-state: running;
-}
-
-nav > * {
-    margin: 0 1vw;
 }
 
 nav > ul {
@@ -119,7 +116,8 @@ nav ul li:last-of-type{
 .nav-settings{
     position: fixed;
     top: 40px;
-    right: 5px;
+    margin:0;
+    right: 3px;
     max-height: 0px;
     background-color: light-dark(rgba(255,255,255,0.1),rgba(0,0,0,0.1));
     border-radius: 20px;
@@ -139,7 +137,7 @@ nav ul li:last-of-type{
 }
 
 #nav-settings-active:checked ~ .nav-settings{
-    max-height: 72px;
+    max-height: 92px;
 }
 
 #backout-box{
@@ -162,6 +160,11 @@ nav ul li:last-of-type{
     display:flex;
     flex-wrap:wrap;
     align-items: center;
+    justify-content: flex-end;
+}
+
+.theme-settings p{
+    margin-right: auto;
 }
 
 .theme-settings ul{
@@ -220,11 +223,16 @@ nav ul li:last-of-type{
     right: var(--background-padding);
 }
 
-@media screen and (max-width: 230px){
-    .nav-gear{
-        position: fixed;
-        top: 4px;
-        right: 4px;
+@media screen and (max-width: 275px){
+    nav h1{
+        max-width: 200px;
+    }
+    .nav-settings{
+        right:0;
+    }
+    .nav-settings-background{
+        --background-padding: 5px;
+        padding: 5px;
     }
 }
 
@@ -244,17 +252,13 @@ nav ul li:last-of-type{
 
 
 @media screen and (max-width: 430px){
-    .nav-gear:hover{
+    #nav-gear:hover{
             transform: none;
+            animation: none;
         }
-}
-
-@media screen and (max-width: 600px){
-    .navbar-section{
-        color-scheme: light;
-    }
-    .navbar-section svg{
-        color: var(--nav-link-light);
+    .nav-gear-label{
+        top: 2px;
+        right: 2px;
     }
 }
 
