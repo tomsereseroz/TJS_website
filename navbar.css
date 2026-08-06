@@ -4,7 +4,6 @@
     --nav-link-light: #0f0031;
     --nav-link-dark: #bbfabe;
 }
-
 /* for variables, light/dark indicates the theme, not the color itself. 
 
 :root Variables from styles.css:
@@ -39,7 +38,7 @@ nav h1{
 
 #nav-settings-active{
     position: fixed;
-    display:none;
+    display: none;
 }
 
 .nav-gear-label{
@@ -57,13 +56,14 @@ nav h1{
     filter: drop-shadow(0px 0px 10px rgb(0 0 0 / 0.8));
     animation-play-state: paused;
     transition: color 0.2s ease-in-out;
+    transition: transform 0.1s;
 }
 
 .nav-gear:hover{
     cursor: pointer;
     transform: scale(1.4);
     color: light-dark(var(--hover-light), var(--hover-dark));
-    animation: gearSpin 1s ease-in-out 0.1s;
+    animation: gearWiggle 1.2s ease-in-out infinite;
     animation-play-state: running;
 }
 
@@ -94,7 +94,6 @@ nav ul li:last-of-type{
 
 .navbar-section a{
     text-decoration: none;
-    /* -webkit-text-stroke: 1px black; */
     color: light-dark(var(--nav-link-light),var(--nav-link-dark));
 }
 
@@ -110,26 +109,22 @@ nav ul li:last-of-type{
     font-size: 1.4em;
 }
 
-#nav-gear.active-settings{
+#nav-settings-active:checked ~ .nav-gear-label .nav-gear{
     transform: scale(1.4) translate(-8px, 8px);
     transition: color 0s linear;
     color: light-dark(var(--hover-light), var(--hover-dark));
     animation: gearSpin 8s linear infinite;
 }
 
-#nav-settings-active:checked.nav-gear{
-    
-}
-
 .nav-settings{
     position: fixed;
     top: 40px;
     right: 5px;
-    max-height: 300px;
+    max-height: 0px;
     background-color: light-dark(rgba(255,255,255,0.1),rgba(0,0,0,0.1));
     border-radius: 20px;
     overflow:hidden;
-    transition: max-height 0.5s linear;
+    transition: max-height 0.2s ease-out;
 }
 
 .nav-settings-background{
@@ -143,8 +138,8 @@ nav ul li:last-of-type{
     border: 2px ridge rgba(128,128,128, 0.2);
 }
 
-.nav-settings.active-settings{
-    max-height: 100%;
+#nav-settings-active:checked ~ .nav-settings{
+    max-height: 72px;
 }
 
 #backout-box{
@@ -159,7 +154,7 @@ nav ul li:last-of-type{
     display: none;
 }
 
-#backout-box.active-settings{
+#nav-settings-active:checked ~ #backout-box{
     display: block;
 }
 
@@ -278,5 +273,26 @@ nav ul li:last-of-type{
     }
     100%{
         transform: rotate(360deg) scale(1.4);
+    }
+}
+
+@keyframes gearWiggle{
+    0%{
+        transform: rotate(0deg) scale(1.4);
+    }
+    35%{
+        transform: rotate(0deg) scale(1.4);
+    }
+    40%{
+        transform: rotate(-10deg) scale(1.4);
+    }
+    55%{
+        transform: rotate(10deg) scale(1.4);
+    }
+    60%{
+        transform: rotate(0deg) scale(1.4);
+    }
+    100%{
+        transform: rotate(0deg) scale(1.4);
     }
 }
