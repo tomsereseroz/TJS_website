@@ -1,30 +1,22 @@
 :root{
-    color-scheme: light dark;
+    --navGradient-light: linear-gradient(to bottom right, #afe569 0%, #207cca 78%, #3b5b83 100%);
+    --navGradient-dark: linear-gradient(to bottom right, #516932 0%, #054102 25%, #07092e 78%, #000 100%);
+    --nav-link-light: #0f0031;
+    --nav-link-dark: #bbfabe;
 }
 
-@media screen and (max-width: 600px){
-    .navbar-section{
-        color-scheme: light;
-    }
-    .navbar-section svg{
-        color: var(--link-light);
-    }
-}
-/* for variables, light/dark indicates the theme, not the color itself */
+/* for variables, light/dark indicates the theme, not the color itself. 
+
+:root Variables from styles.css:
+    --hover-light: rgb(109, 21, 36);
+    --hover-dark: rgb(226, 86, 133);
+*/
 .navbar-section{
     width: 100%;
     --nav-height: 80px;
     height: var(--nav-height);
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
-    --link-light: #0f0031;
-    --link-dark: #bbfabe;
-    --navBG-light: #F88;
-    --navBG-dark: #703;
-    --navGradient-light: linear-gradient(to bottom right, #afe569 0%, #207cca 78%, #3b5b83 100%);
-    --navGradient-dark: linear-gradient(to bottom right, #516932 0%, #054102 25%, #07092e 78%, #000 100%);
-    --hover-light: rgb(109, 21, 36);
-    --hover-dark: rgb(226, 86, 133);
 }
 
 .navbar-section *{
@@ -45,17 +37,26 @@ nav h1{
     text-shadow: 5px 5px 15px rgba(0, 0, 0, 1);
 }
 
-.nav-gear{
-    position: absolute;
-    z-index: 5;
-    top: 7px;
+#nav-settings-active{
+    position: fixed;
+    display:none;
+}
+
+.nav-gear-label{
+    position: fixed;
+    z-index: 10;
+    top: 10px;
     right: 20px;
+}
+
+.nav-gear{  
     height: 40px;
     width: 40px;
     min-width: 30px;
-    color: light-dark(var(--link-light,--link-dark));
+    color: light-dark(var(--nav-link-light,--nav-link-dark));
     filter: drop-shadow(0px 0px 10px rgb(0 0 0 / 0.8));
     animation-play-state: paused;
+    transition: color 0.2s ease-in-out;
 }
 
 .nav-gear:hover{
@@ -70,7 +71,7 @@ nav > * {
     margin: 0 1vw;
 }
 
-nav ul {
+nav > ul {
     display: flex;
     justify-content: space-evenly;
     list-style-type: none;
@@ -94,7 +95,7 @@ nav ul li:last-of-type{
 .navbar-section a{
     text-decoration: none;
     /* -webkit-text-stroke: 1px black; */
-    color: light-dark(var(--link-light),var(--link-dark));
+    color: light-dark(var(--nav-link-light),var(--nav-link-dark));
 }
 
 .navbar-section li a {
@@ -103,83 +104,47 @@ nav ul li:last-of-type{
     text-shadow: 4px 4px 10px rgba(0,0,0, 0.7);
 }
 
-/*
-nav ul li:not(:first-child){
-    border-left: 2px solid white;
-}
-*/
-
 .navbar-section a:hover {
     color: light-dark(var(--hover-light), var(--hover-dark));
     /* transform: scale(2); */
     font-size: 1.4em;
 }
 
-@media screen and (max-width: 430px){
-    .nav-gear:hover{
-            transform: none;
-        }
+#nav-gear.active-settings{
+    transform: scale(1.4) translate(-8px, 8px);
+    transition: color 0s linear;
+    color: light-dark(var(--hover-light), var(--hover-dark));
+    animation: gearSpin 8s linear infinite;
 }
 
-@media screen and (max-width: 360px){
-    .navbar-section li a:hover{
-        font-size: 0.8em;
-    }
-
-    .navbar-section .nav-title a:hover{
-        font-size: 1em;
-    }
-
-    .navbar-section nav ul li:last-of-type{
-        margin-right: auto;
-    }
-}
-
-@media screen and (max-width: 230px){
-    .nav-gear{
-        position: fixed;
-        top: 4px;
-        right: 4px;
-    }
-}
-
-@media screen and (min-width: 1000px) {
-    .nav-gear{
-        position: fixed;
-        top: 7px;
-        right: 20px;
-    }
+#nav-settings-active:checked.nav-gear{
+    
 }
 
 .nav-settings{
     position: fixed;
     top: 40px;
-    right: 10px;
-    width: 500px;
-    height: 500px;
-    max-height: 0px;
+    right: 5px;
+    max-height: 300px;
     background-color: light-dark(rgba(255,255,255,0.1),rgba(0,0,0,0.1));
     border-radius: 20px;
     overflow:hidden;
-    transition: max-height 0.5s;
+    transition: max-height 0.5s linear;
 }
 
-.nav-settings div{
+.nav-settings-background{
     width: 100%;
     height: 100%;
+    /*padding and border needed in background instead of nav-settings so they disappear when height=0*/
     backdrop-filter: blur(10px);
     border-radius: 20px;
-    padding: 20px;
+    --background-padding: 20px;
+    padding: var(--background-padding);
+    border: 2px ridge rgba(128,128,128, 0.2);
 }
 
 .nav-settings.active-settings{
-    max-height: 500px;
-}
-
-#nav-gear.active-settings{
-    transform: scale(1.4) translate(-8px, 8px);
-    color: light-dark(var(--hover-light), var(--hover-dark));
-    animation: gearSpin 8s linear infinite;
+    max-height: 100%;
 }
 
 #backout-box{
@@ -196,6 +161,114 @@ nav ul li:not(:first-child){
 
 #backout-box.active-settings{
     display: block;
+}
+
+.theme-settings{
+    display:flex;
+    flex-wrap:wrap;
+    align-items: center;
+}
+
+.theme-settings ul{
+    display: flex;
+    user-select: none;
+    list-style-type: none;
+    margin: 0;
+    --marg-left: 5px;
+    --li-width: 50px;
+}
+
+.theme-toggle-list li{
+    cursor: pointer;
+    padding: 5px;
+    width: var(--li-width);
+    height: 28px;
+    text-align: center;
+    align-content: center;
+    background-color:#000;
+    border-radius: 15px;
+    margin-left: var(--marg-left);
+}
+
+#theme-toggle-cover{
+    position: absolute;
+    background-color: #ff730000;
+    transition: right 0.3s ease-out;
+    border: 3px outset #ff7300;
+    margin-right: 0;
+}
+
+#theme-toggle-light{
+    background: var(--navGradient-light);
+    color: var(--nav-link-light);
+}
+
+#theme-toggle-dark{
+    background: var(--navGradient-dark);
+    color: var(--nav-link-dark);
+}
+
+#theme-toggle-auto{
+    background: light-dark(var(--navGradient-light),var(--navGradient-dark));
+    color: light-dark(var(--nav-link-light),var(--nav-link-dark));
+}
+
+#theme-toggle-cover.col1{
+    right: calc(var(--li-width) * 2 + var(--background-padding) + var(--marg-left) * 2);
+}
+
+#theme-toggle-cover.col2{
+    right: calc(var(--li-width) + var(--background-padding) + var(--marg-left));
+}
+
+#theme-toggle-cover.col3{
+    right: var(--background-padding);
+}
+
+@media screen and (max-width: 230px){
+    .nav-gear{
+        position: fixed;
+        top: 4px;
+        right: 4px;
+    }
+}
+
+@media screen and (max-width: 360px){
+    .navbar-section li a:hover{
+        font-size: 0.8em;
+    }
+
+    .navbar-section .nav-title a:hover{
+        font-size: 1em;
+    }
+
+    .navbar-section nav ul li:last-of-type{
+        margin-right: auto;
+    }
+}
+
+
+@media screen and (max-width: 430px){
+    .nav-gear:hover{
+            transform: none;
+        }
+}
+
+@media screen and (max-width: 600px){
+    .navbar-section{
+        color-scheme: light;
+    }
+    .navbar-section svg{
+        color: var(--nav-link-light);
+    }
+}
+
+@media screen and (min-width: 1000px) {
+    .nav-gear{
+        position: fixed;
+        top: 10px;
+        right: 20px;
+    }
 }
 
 @keyframes gearSpin{
