@@ -2,9 +2,6 @@
     color-scheme: light dark;
     --main-bg-light: #222;
     --main-bg-dark: #ddd;
-
-    --hover-light: rgb(109, 21, 36);
-    --hover-dark: rgb(226, 86, 133);
 }
 
 *{

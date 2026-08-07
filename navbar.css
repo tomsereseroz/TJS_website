@@ -3,19 +3,16 @@
     --navGradient-dark: linear-gradient(to bottom right, #516932 0%, #054102 25%, #07092e 78%, #000 100%);
     --nav-link-light: #0f0031;
     --nav-link-dark: #bbfabe;
+    --nav-hover-light: rgb(109, 21, 36);
+    --nav-hover-dark: rgb(226, 86, 133);
 }
-/* for variables, light/dark indicates the theme, not the color itself. 
-
-:root Variables from styles.css:
-    --hover-light: rgb(109, 21, 36);
-    --hover-dark: rgb(226, 86, 133);
-*/
 .navbar-section{
     width: 100%;
     --nav-height: 80px;
     height: var(--nav-height);
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
+    transition: all 0.2s ease-in-out;
 }
 
 .navbar-section *{
@@ -55,15 +52,13 @@ nav h1{
     min-width: 30px;
     color: light-dark(var(--nav-link-light,--nav-link-dark));
     filter: drop-shadow(0px 0px 10px rgb(0 0 0 / 0.8));
-    animation-play-state: paused;
-    transition: color 0.2s ease-in-out;
-    transition: transform 0.1s;
+    transition: color 0.2s ease-in-out, transform 0.1s ease-in-out;
 }
 
 .nav-gear:hover{
     cursor: pointer;
     transform: scale(1.4);
-    color: light-dark(var(--hover-light), var(--hover-dark));
+    color: light-dark(var(--nav-hover-light), var(--nav-hover-dark));
     animation: gearWiggle 1.2s ease-in-out infinite;
     animation-play-state: running;
 }
@@ -85,7 +80,6 @@ nav ul li{
 }
 
 nav ul li:last-of-type{
-    transition: margin-right 0s;
     margin-right: calc(80vw - 300px);
 }
 
@@ -101,15 +95,14 @@ nav ul li:last-of-type{
 }
 
 .navbar-section a:hover {
-    color: light-dark(var(--hover-light), var(--hover-dark));
-    /* transform: scale(2); */
+    color: light-dark(var(--nav-hover-light), var(--nav-hover-dark));
     font-size: 1.4em;
 }
 
 #nav-settings-active:checked ~ .nav-gear-label .nav-gear{
     transform: scale(1.4) translate(-8px, 8px);
     transition: color 0s linear;
-    color: light-dark(var(--hover-light), var(--hover-dark));
+    color: light-dark(var(--nav-hover-light), var(--nav-hover-dark));
     animation: gearSpin 8s linear infinite;
 }
 
@@ -224,6 +217,9 @@ nav ul li:last-of-type{
 }
 
 @media screen and (max-width: 275px){
+    .navbar-section{
+        --nav-height: 131px;
+    }
     nav h1{
         max-width: 200px;
     }
