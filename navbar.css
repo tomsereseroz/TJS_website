@@ -65,22 +65,18 @@ nav h1{
 
 nav > ul {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: left;
     list-style-type: none;
-    padding: 5px 0 5px 0;
+    padding: 5px 0 5px 5px;
     margin: 0;
     width: auto;
-    column-gap: 2px;
+    column-gap: clamp(2px,5vw,70px);
     margin-top: auto;
     flex-wrap: wrap;
 }
 
 nav ul li{
     padding: 0 5px 0 5px;
-}
-
-nav ul li:last-of-type{
-    margin-right: calc(80vw - 300px);
 }
 
 .navbar-section a{
@@ -233,16 +229,10 @@ nav ul li:last-of-type{
 }
 
 @media screen and (max-width: 360px){
-    .navbar-section li a:hover{
-        font-size: 0.8em;
-    }
+
 
     .navbar-section .nav-title a:hover{
         font-size: 1em;
-    }
-
-    .navbar-section nav ul li:last-of-type{
-        margin-right: auto;
     }
 }
 
@@ -255,6 +245,9 @@ nav ul li:last-of-type{
     .nav-gear-label{
         top: 2px;
         right: 2px;
+    }
+    .navbar-section li a:hover{
+        font-size: 0.8em;
     }
 }
 
