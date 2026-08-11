@@ -3,12 +3,12 @@
     --navGradient-dark: linear-gradient(to bottom right, #516932 0%, #054102 25%, #07092e 78%, #000 100%);
     --nav-link-light: #0f0031;
     --nav-link-dark: #bbfabe;
-    --nav-hover-light: rgb(109, 21, 36);
+    --nav-hover-light: rgb(235, 60, 60);
     --nav-hover-dark: rgb(226, 86, 133);
 }
 .navbar-section{
     width: 100%;
-    --nav-height: 80px;
+    --nav-height: 76px;
     height: var(--nav-height);
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
@@ -68,6 +68,7 @@ nav > ul {
     justify-content: left;
     list-style-type: none;
     padding: 5px 0 5px 5px;
+    padding-left: clamp(5px, 5vw, 70px);
     margin: 0;
     width: auto;
     column-gap: clamp(2px,5vw,70px);
@@ -93,6 +94,10 @@ nav ul li{
 .navbar-section a:hover {
     color: light-dark(var(--nav-hover-light), var(--nav-hover-dark));
     font-size: 1.4em;
+}
+
+.navbar-section:has(a:hover){
+    --nav-height: 88px;
 }
 
 #nav-settings-active:checked ~ .nav-gear-label .nav-gear{
@@ -212,6 +217,30 @@ nav ul li{
     right: var(--background-padding);
 }
 
+
+@media screen and (max-width: 430px){
+    .navbar-section .nav-title a:hover{
+        font-size: 1em;
+    }
+    .navbar-section{
+        --nav-height:94px;
+    }
+    #nav-gear:hover{
+            transform: none;
+            animation: none;
+        }
+    .nav-gear-label{
+        top: 2px;
+        right: 2px;
+    }
+    nav ul li{
+        height: 22px;
+    }
+    .navbar-section li a:hover{
+        font-size: 0.8em;
+    }
+}
+
 @media screen and (max-width: 275px){
     .navbar-section{
         --nav-height: 131px;
@@ -225,29 +254,6 @@ nav ul li{
     .nav-settings-background{
         --background-padding: 5px;
         padding: 5px;
-    }
-}
-
-@media screen and (max-width: 360px){
-
-
-    .navbar-section .nav-title a:hover{
-        font-size: 1em;
-    }
-}
-
-
-@media screen and (max-width: 430px){
-    #nav-gear:hover{
-            transform: none;
-            animation: none;
-        }
-    .nav-gear-label{
-        top: 2px;
-        right: 2px;
-    }
-    .navbar-section li a:hover{
-        font-size: 0.8em;
     }
 }
 

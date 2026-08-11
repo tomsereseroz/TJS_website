@@ -4,12 +4,19 @@ use php for anything reuseable to reduce file sizes
 
 
 Navbar:    logo // links // settings wheel
-LOGO is TJS in SVG format
-on small screens, collapse links into a single "Pages" link that drops-down to reveal all the links.
-on larger screens, just show all the links
 
 links:
-Blog // About // Portfolio // Contact
+Home // About // Portfolio // Contact
 
+Home is a Journal-style Blog
+
+about is an autobiography page with a section for employers or in general
+
+portfolio shows different projects
+
+contact is a set of links to different pages 
 
 Logo floats (fixed position)
+
+
+TODO:
