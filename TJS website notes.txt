@@ -11,6 +11,31 @@ Home // About // Portfolio // Contact
 Home is a Journal-style Blog
 
 about is an autobiography page with a section for employers or in general
+// have a side menu to jump to different sections
+Sections:
+    -Mission statement: To make the world a better place. I'll do this through physical and mental methods. 
+        Physically, I will research and share findings on cost effective renewable energies (such as solar power), alternative building materials and methods (such as rammed earth structures), and reusable substitutes for common one-use household items (Bidets and washable cloth instead of paper towels). I plan to record my endeavours and show the results.
+        Mentally, I will teach many metaphysical principles I've adopted over the years that have helped me be a calmer and more optomistic individual. Firstly, the Golden Rule: "Do unto others as you would have done onto you". Life is not a zero-sum game. In many videogames, as is possible in real life too, every participant can be a winner. 
+
+    -Skills for employers: These are useful skills I have, that I hope to gain employment through. They are ordered in what I feel most confident doing.
+        Programming
+        Video game design
+        Math & Electrical Engineering
+        Communication
+        
+
+    -Hobbies: These topics are things I am deeply interested in, and will pursue even without the promise of fame or fortune. These are ordered as well.
+        Gardening/Horticulture
+        Video Game Design/Theory
+        Writing/Philosophy
+        Web Design
+        Home Improvement
+        Politics
+        Festivals/Events
+        Cinema
+
+    -Background: 
+
 
 portfolio shows different projects
 

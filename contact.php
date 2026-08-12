@@ -9,3 +9,6 @@
         color: light-dark(var(--nav-hover-light),var(--nav-hover-dark));
     }
 </style>
+<script>
+    document.getElementById("navlink-contact").href = "#";
+</script>

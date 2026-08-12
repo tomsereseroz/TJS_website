@@ -9,3 +9,7 @@
         color: light-dark(var(--nav-hover-light),var(--nav-hover-dark));
     }
 </style>
+<script>
+    document.getElementById("nav-title").href = "#";
+    document.getElementById("navlink-home").href = "#";
+</script>

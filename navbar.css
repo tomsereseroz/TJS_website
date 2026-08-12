@@ -8,7 +8,7 @@
 }
 .navbar-section{
     width: 100%;
-    --nav-height: 76px;
+    --nav-height: 74px;
     height: var(--nav-height);
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
@@ -28,10 +28,13 @@ nav{
     box-shadow: 5px 5px 20px black;
 }
 
-nav h1{
+nav span{
+    font-size: 1.5em;
+    font-weight: 900;
     display: inline-block;
     margin: 3px 10px auto 10px;
     text-shadow: 5px 5px 15px rgba(0, 0, 0, 1);
+    margin-right: 45px;
 }
 
 #nav-settings-active{
@@ -50,7 +53,7 @@ nav h1{
     height: 40px;
     width: 40px;
     min-width: 30px;
-    color: light-dark(var(--nav-link-light,--nav-link-dark));
+    color: light-dark(var(--nav-link-light),var(--nav-link-dark));
     filter: drop-shadow(0px 0px 10px rgb(0 0 0 / 0.8));
     transition: color 0.2s ease-in-out, transform 0.1s ease-in-out;
 }
@@ -94,6 +97,15 @@ nav ul li{
 .navbar-section a:hover {
     color: light-dark(var(--nav-hover-light), var(--nav-hover-dark));
     font-size: 1.4em;
+}
+.navbar-section .nav-title a:active{
+        font-size: 1em;
+        transition: font-size 0.05s;
+}
+
+.navbar-section li a:active{
+        font-size: 0.8em;
+        transition: font-size 0.05s;
 }
 
 .navbar-section:has(a:hover){
@@ -245,7 +257,7 @@ nav ul li{
     .navbar-section{
         --nav-height: 131px;
     }
-    nav h1{
+    nav .nav-title{
         max-width: 200px;
     }
     .nav-settings{

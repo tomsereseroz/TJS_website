@@ -19,3 +19,10 @@ body{
 html{
     background: light-dark(var(--main-bg-light, --main-bg-dark));
 }
+
+/* About page styling */
+
+.jumpto-icon{
+    color: var(--nav-link-dark);
+    cursor: pointer;
+}
